@@ -1,0 +1,51 @@
+# Full Stack Auth Application - Docker Compose Configuration
+
+version: '3.8'
+
+services:
+  # MongoDB Service - Persists data in named volume
+  mongodb:
+    image: mongo:latest
+    container_name: auth-mongodb
+    ports:
+      - "27017:27017"  # Accessible at localhost:27017 from host
+    volumes:
+      - mongodb_data:/data/db  # Persists database between restarts
+
+  # Backend Service - NestJS API
+  backend:
+    build: ./backend
+    container_name: auth-backend
+    ports:
+      - "3000:3000"  # API accessible at http://localhost:3000
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/auth_db  # Internal network connection
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production  # Change in production
+      - JWT_EXPIRATION=1d
+      - PORT=3000
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+
+  # Frontend Service - React app served via nginx
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: auth-frontend
+    ports:
+      - "3001:3000"  # Frontend accessible at http://localhost:3001
+    environment:
+      - REACT_APP_API_URL=http://localhost:3000/auth  # Points to backend API
+    depends_on:
+      - backend
+    stdin_open: true
+
+# Volumes - Persist data between container restarts
+volumes:
+  mongodb_data:  # MongoDB data storage
+
+# Network - Bridge network allows inter-service communication
+networks:
+  default:
+    driver: bridge
