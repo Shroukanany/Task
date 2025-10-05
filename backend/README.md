@@ -28,8 +28,8 @@ Register a new user.
 ```json
 {
   "email": "user@example.com",
-  "name": "John Doe",
-  "password": "Password123!"
+  "name": "Shorouk anany",
+  "password": "Password1@@"
 }
 ```
 
@@ -40,7 +40,7 @@ Login user.
 ```json
 {
   "email": "user@example.com",
-  "password": "Password123!"
+  "password": "Password1@@"
 }
 ```
 
@@ -56,9 +56,3 @@ Authorization: Bearer <token>
 
 Swagger API documentation available at `http://localhost:3000/api`
 
-## Scripts
-
-- `npm run start:dev` - Development mode
-- `npm run build` - Build for production
-- `npm run start:prod` - Production mode
-- `npm test` - Run tests
